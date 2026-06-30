@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>공정한 분배 활동지</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 40px auto; line-height: 1.7; }
+    section { border: 1px solid #ddd; padding: 20px; margin-bottom: 20px; border-radius: 12px; }
+    button { padding: 10px 16px; margin: 6px; cursor: pointer; }
+    textarea, input { width: 100%; padding: 8px; margin-top: 6px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<h1>공정한 분배란 무엇일까?</h1>
+
+<section>
+  <h2>상황</h2>
+  <p>
+    A와 B는 상금 100만 원을 걸고 3판 2선승제 게임을 하고 있다.
+    현재 A는 2승, B는 1승이다. 그런데 갑자기 경기가 중단되었다.
+    상금은 어떻게 나누는 것이 공정할까?
+  </p>
+</section>
+
+<section>
+  <h2>1. 나의 첫 생각</h2>
+  <label>A가 받을 금액</label>
+  <input id="firstA" placeholder="예: 75만 원">
+
+  <label>B가 받을 금액</label>
+  <input id="firstB" placeholder="예: 25만 원">
+
+  <label>그렇게 생각한 이유</label>
+  <textarea id="firstReason" rows="5"></textarea>
+</section>
+
+<section>
+  <h2>2. 두 수학자의 생각 보기</h2>
+
+  <button onclick="showPascal()">파스칼의 의견 보기</button>
+  <button onclick="showFermat()">페르마의 의견 보기</button>
+
+  <div id="pascal" class="hidden">
+    <h3>파스칼의 생각</h3>
+    <p>
+      파스칼은 이미 확보한 몫과 앞으로 결정될 몫을 단계적으로 나누어
+      계산하는 방식으로 상금을 분배하려 했다.
+    </p>
+  </div>
+
+  <div id="fermat" class="hidden">
+    <h3>페르마의 생각</h3>
+    <p>
+      페르마는 남은 경기에서 일어날 수 있는 모든 경우를 나열하고,
+      각 사람이 우승할 가능성에 따라 상금을 나누어야 한다고 보았다.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2>3. 생각의 변화</h2>
+  <p>두 의견을 읽은 뒤 나의 생각은?</p>
+
+  <label><input type="radio" name="change" value="변하지 않았다"> 변하지 않았다</label><br>
+  <label><input type="radio" name="change" value="조금 변했다"> 조금 변했다</label><br>
+  <label><input type="radio" name="change" value="많이 변했다"> 많이 변했다</label>
+
+  <label>그 이유</label>
+  <textarea id="changeReason" rows="5"></textarea>
+</section>
+
+<section>
+  <h2>4. 최종 의견</h2>
+  <label>A가 받을 금액</label>
+  <input id="finalA">
+
+  <label>B가 받을 금액</label>
+  <input id="finalB">
+
+  <label>최종적으로 그렇게 생각한 이유</label>
+  <textarea id="finalReason" rows="5"></textarea>
+</section>
+
+<button onclick="downloadAnswer()">내 답안 저장하기</button>
+
+<script>
+function showPascal() {
+  document.getElementById("pascal").classList.remove("hidden");
+}
+
+function showFermat() {
+  document.getElementById("fermat").classList.remove("hidden");
+}
+
+function getRadioValue(name) {
+  const checked = document.querySelector(`input[name="${name}"]:checked`);
+  return checked ? checked.value : "선택하지 않음";
+}
+
+function downloadAnswer() {
+  const text = `
+[공정한 분배 활동지 답안]
+
+1. 나의 첫 생각
+A: ${document.getElementById("firstA").value}
+B: ${document.getElementById("firstB").value}
+이유: ${document.getElementById("firstReason").value}
+
+2. 생각의 변화
+${getRadioValue("change")}
+이유: ${document.getElementById("changeReason").value}
+
+3. 최종 의견
+A: ${document.getElementById("finalA").value}
+B: ${document.getElementById("finalB").value}
+이유: ${document.getElementById("finalReason").value}
+`;
+
+  const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "공정한_분배_활동지_답안.txt";
+  link.click();
+}
+</script>
+
+</body>
+</html>
